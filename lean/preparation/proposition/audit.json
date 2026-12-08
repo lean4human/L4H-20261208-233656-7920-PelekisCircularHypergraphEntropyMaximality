@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both r = 3 and n = r + 1 are admitted. Edge multiplicities and isolated vertices are permitted.",
+      "clause": "parameters-and-competitors",
+      "conclusion": "The admissible values of E represent precisely D_{n,n,r} up to vertex labels and numbering of occurrences.",
+      "definitions": "The vertices are Fin n. Each index of E represents one occurrence, with a finset giving its r distinct vertices. Equal finsets can occur at separate indices, and a vertex may belong to no edge.",
+      "dependencies": "Pelekis, arXiv:1808.04166v1, §1 p. 3 and §4 p. 10. Journal §§1 and 4, pp. 121–122 and 128–129.",
+      "hypotheses": "The source specializes the general class D_{n,m,r} to m = n and uses the parameters r ≥ 3 and n > r of the circular member.",
+      "nonvacuity": "Repeating one r-element edge n times gives an admissible family for every permitted pair.",
+      "quantifiers": "Every r ≥ 3, every n > r, and every indexed family of n edges of size r are quantified.",
+      "scope_and_credit": "Pelekis poses this m = n conjecture in §4. His Problem 1.2 asks to find an optimizer for general m ≥ n > r ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Intervals may wrap through vertex zero. At n = r + 1, each edge omits one vertex.",
+      "clause": "cyclic-edges",
+      "conclusion": "Each cyclic interval occurs once, at its unique vertex with predecessor outside the interval. There are n size-r edges.",
+      "definitions": "Pelekis defines a path of size r as a proper subset of the cycle vertices whose induced graph is connected and has r vertices. These subsets are consecutive cyclic intervals.",
+      "dependencies": "Pelekis §4, arXiv v1 p. 10 and journal pp. 128–129. Mathlib Fin.ofNat takes the residue modulo n.",
+      "hypotheses": "The inequalities give 0 < r < n, so the residues in each interval are distinct. The index i supplies n > 0 for Fin.ofNat.",
+      "nonvacuity": "The interval beginning at zero contains the vertices 0 through r−1.",
+      "quantifiers": "For each starting vertex i and each natural offset j from 0 to r−1, take the residue of i+j modulo n.",
+      "scope_and_credit": "This is the author’s circular object C_{n,r}. The §1 conjecture about the ordinary cycle uses r = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parallel occurrences use separate coordinates. An isolated vertex lies outside every orientation image. Entropy is preserved under the bijection X_H ↦ n−X_H to the title’s zero-in-degree count.",
+      "clause": "orientation-and-count",
+      "conclusion": "All permissible orientation functions have common probability 1/r^n, and chosenCount returns the paper’s X_H for each outcome.",
+      "definitions": "The cardinality of the image of the orientation function is the number of vertices with positive in-degree. The second filter in entropy counts orientations having a specified image cardinality.",
+      "dependencies": "Pelekis §1, arXiv v1 p. 3 and journal pp. 121–122. Section 4 uses the same orientation rule.",
+      "hypotheses": "Each indexed edge has r vertices from which to choose independently and uniformly.",
+      "nonvacuity": "There are r^n > 0 permissible assignments for every admissible family.",
+      "quantifiers": "An orientation assigns one vertex to each of the n edge occurrences. Filtering retains exactly the assignments whose choices lie in the respective edges.",
+      "scope_and_credit": "Pelekis defines the random experiment in §1 and carries it into the unnumbered §4 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count produces a zero summand. The sum includes k = 0 and k = n.",
+      "clause": "entropy",
+      "conclusion": "The sum equals the Shannon entropy H(X_H) in bits.",
+      "definitions": "The summand is the negative of p times the base-two logarithm of p, in ℝ.",
+      "dependencies": "Pelekis §1 arXiv v1 p. 2 and journal p. 120. Mathlib.Analysis.SpecialFunctions.Log.Base supplies Real.logb.",
+      "hypotheses": "The count is supported on 0 through n. The constraints ensure r^n is positive.",
+      "nonvacuity": "The probabilities sum to one because the count filters partition the permissible orientations.",
+      "quantifiers": "Sum over every k from 0 through n. The probability is the count for k divided by the total r^n.",
+      "scope_and_credit": "The entropy functional is the one Pelekis uses throughout the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, including the comparison of the circular member with itself. The four-vertex, three-uniform case falls inside the claimed scope.",
+      "clause": "maximality",
+      "conclusion": "The circular member has entropy at least that of every competitor. The target states this conjectural inequality in its positive direction.",
+      "definitions": "Both sides use the same entropy functional for the number of selected vertices.",
+      "dependencies": "Pelekis §4, arXiv v1 p. 10 and journal p. 129. The formal counterexample is TrureTuring CircularOrientationEntropy.result at 28ebd83de70cc263bb273b1f5140cffafc25301c, lines 140–142.",
+      "hypotheses": "The parameters and competitor class are those of §4 with the §1 orientation law.",
+      "nonvacuity": "At (n,r) = (4,3), the multiplicity-two edge family {0,1,2}, {0,1,2}, {0,1,3}, {0,1,3} is admissible and has strictly greater entropy.",
+      "quantifiers": "For every admissible pair r,n, compare each competitor with the circular family at that same r,n.",
+      "scope_and_credit": "Christos Pelekis posed the conjecture in 2018. TrureTuring supplied the formal refutation. The following numbered Conjecture 4.1 concerns an asymptotic entropy lower bound for C_{n,r}.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f0a1368ee1cf2c7d38dc78bab5cb1cb0c07560753ef0e6b78fb4925047bbaf9",
+  "repository": "lean4human/L4H-20261208-233656-7920-PelekisCircularHypergraphEntropyMaximality",
+  "reviewer_operation": "site-review-K-HxyoIGlRNWVAtOCTjUjWLAAl0sSVAjS5X1CfM5lVc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two-language publication and frozen manuscript preserve all parameter bounds, the entire multihypergraph domain, the size and number of cyclic intervals, the independent uniform orientation law, the positive-in-degree count, base-two Shannon entropy with the zero convention, and the direction of the comparison. The frozen Lean bytes implement each clause. The original conjecture is credited to Christos Pelekis in the fixed 2018 preprint and 2019 journal version. The independent Lean check identifies the target by definitional equality with the proposition refuted by the cited TrureTuring declaration.",
+  "source_digest": "f06d3ed4826abaea58007ff6f66d78fd18e13f222e297c9c738f61661c4f4fce",
+  "target_id": "proposition"
+}
