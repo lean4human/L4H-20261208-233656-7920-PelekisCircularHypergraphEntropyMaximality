@@ -24,6 +24,30 @@
           "value": "该猜想比较所有允许的边族，询问循环排列的边能否使独立定向所命中的顶点数具有最大的 Shannon 熵。"
         }
       },
+      "review": {
+        "boundary_cases": "The first possible parameters are r = 3 and n = 4. The definitions cover repeated edges, isolated vertices, cyclic wraparound and zero-probability terms.",
+        "correspondence": {
+          "conclusion": "The entropy for any admissible E is at most that for circular n r.",
+          "correspondence": "Choose a labelling of vertices and an enumeration of edge occurrences. These induce a bijection of permissible orientations, preserving the number of vertices hit and the uniform law. For r < n, the connected proper r-vertex subsets of the cycle are the n distinct cyclic intervals used by Lean.",
+          "definitions": "E encodes n edge occurrences on Fin n, circular n r encodes every length-r interval of the cycle, and chosenCount and entropy encode the outcome size and its distributional entropy.",
+          "hypotheses": "All integers 3 ≤ r < n and all r-uniform multihypergraphs with n vertices and n edge occurrences are included.",
+          "reviewer": "site-review-K-HxyoIGlRNWVAtOCTjUjWLAAl0sSVAjS5X1CfM5lVc",
+          "scope": "This is the unnumbered §4 maximality conjecture. The numbered §4 lower bound, the §1 cycle conjecture at r = 2, Conjecture 1.3 on degrees of optimizers, and Problem 1.2 on finding an optimizer are separate questions.",
+          "source_statement": "Christos Pelekis, On the Shannon entropy of the number of vertices with zero in-degree in randomly oriented hypergraphs, arXiv:1808.04166v1, §4 p. 10, unnumbered conjecture before Conjecture 4.1. The same clause is in the journal version, DOI 10.4418/2019.74.1.8, §4 p. 129."
+        },
+        "dependencies": "Source definitions are in §1 and §4 of both versions. The target imports Mathlib.Analysis.SpecialFunctions.Log.Base. The repository pins Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "The inequalities put the integer parameters in the natural numbers. Fin n numbers both vertices and edge occurrences, Finset (Fin n) gives sets of distinct vertices, and the entropy is real-valued.",
+        "evidence": {
+          "audit_sha256": "2dfc76cc5eebaaa5131dcb91920e8cb855f77e6b689c4577c3b757ec0043b738",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f0a1368ee1cf2c7d38dc78bab5cb1cb0c07560753ef0e6b78fb4925047bbaf9"
+        },
+        "nonvacuity": "Every allowed pair has a circular member with n r-element edges. Admissible families have r^n equally probable orientations. At (n,r) = (4,3) the exact count vectors give a strict counterexample.",
+        "preparer": "site-publication-094008dc9d3f8dfd5231ac723732ae7fa71b24fe",
+        "reviewer": "site-review-K-HxyoIGlRNWVAtOCTjUjWLAAl0sSVAjS5X1CfM5lVc",
+        "source_sha256": "f06d3ed4826abaea58007ff6f66d78fd18e13f222e297c9c738f61661c4f4fce",
+        "target_digest": "0b3435f83c962fd4d92f41eba892f1c2b3bb40ca4101ea60b9bb829c67d72c86"
+      },
       "source": {
         "authors": [
           "Christos Pelekis"
@@ -34,7 +58,7 @@
         "revision": "094008dc9d3f8dfd5231ac723732ae7fa71b24fe",
         "sha256": "f06d3ed4826abaea58007ff6f66d78fd18e13f222e297c9c738f61661c4f4fce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b3435f83c962fd4d92f41eba892f1c2b3bb40ca4101ea60b9bb829c67d72c86"
     }
   }
